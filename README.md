@@ -66,6 +66,9 @@ HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm api bundle exec rspe
 
 `run --rm` はRailsサーバーを起動しないため、APIを叩く確認（Swagger UI・フロントからのログイン等）には `up -d` で起動しておく必要がある。
 
+`Gemfile.lock` が変わった後は、先に `HOST_UID=$(id -u) HOST_GID=$(id -g) docker compose run --rm api bundle install` を実行する。
+gemは名前付きボリューム（`bundle_cache`）に置かれていて古いgemが残るが、`run --rm` は起動時の `bundle install`（`Dockerfile.dev` の `CMD`）を通らないため。
+
 ### 2. frontend（ホストで直接起動）
 
 ```bash
